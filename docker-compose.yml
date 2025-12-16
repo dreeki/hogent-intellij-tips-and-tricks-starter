@@ -1,0 +1,17 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: imdb-db
+    ports:
+      - '3306:3306'
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./imdb.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: imdb
+      MYSQL_USER: user
+      MYSQL_PASSWORD: password
+
+volumes:
+  db_data:
